@@ -1,0 +1,13 @@
+# The EPG search in the cinema design (EPGSearch plugin): over the full picture, the events found at the left, the selected
+# one at the right. See screenpart_CxEPGSearchBody.
+screen:
+  name: "EPGSearch"
+  position: "0,0"
+  size: "1920,1080"
+  title: "EPG Search"
+  children:
+    - include:
+        file: "screenpart_CxEPGSearchBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

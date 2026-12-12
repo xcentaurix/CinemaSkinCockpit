@@ -1,0 +1,34 @@
+# laid out by a table: a row for each line of elements (and for the space between two lines), the elements in it at their place
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    height: "$height"
+    columns: ["*"]
+    rows: [132, "*"]
+    spacing: "0,1"
+    body:
+      - row:
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface"
+                    font: "md_body_medium"
+                    halign: "center"
+                    position: "0,0"
+                    render: "Label"
+                    size: "$width,132"
+                    source: "TranslatorName"
+                    transparent: "1"
+      - row:
+          - cell:
+              children:
+                - widget:
+                    backgroundColor: "md_surface"
+                    font: "md_body_medium"
+                    halign: "center"
+                    position: "0,0"
+                    render: "Label"
+                    size: "$width,$height-133"
+                    source: "TranslationInfo"
+                    transparent: "1"

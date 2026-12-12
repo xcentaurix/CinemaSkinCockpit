@@ -1,0 +1,14 @@
+# The channel list as a row of cards, over the full picture. CardList.py of the plugin gives this screen to the channel
+# lists (TV, radio, picture in picture, the channel pickers) while enigma2's "Channel list design" is a sideways one;
+# with the other designs they have "ChannelSelection" and so on.
+screen:
+  name: "ChannelSelectionCards"
+  position: "0,0"
+  size: "1920,1080"
+  title: "Channel Selection"
+  children:
+    - include:
+        file: "screenpart_CxChannelBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

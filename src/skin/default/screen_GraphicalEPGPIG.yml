@@ -1,0 +1,9 @@
+screen:
+  name: "GraphicalEPGPIG"
+  title: "Electronic Program Guide"
+  children:
+    - include:
+        file: "screenpart_CxGuideBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

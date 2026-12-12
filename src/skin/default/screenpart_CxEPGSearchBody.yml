@@ -1,0 +1,113 @@
+# The EPG search in the cinema design, like the EPG of a service (screenpart_CxEPGBody): the title and the clock at the top;
+# the events found as rows at the left, the pager under them; at the right the picon and the transponder of the service of the
+# selected event, its date, time, length, name, and its description. The keys at the bottom.
+# The list is the EPGList of enigma2 (the plugin draws the entries into the rectangles of EPGListSingle): the font is
+# EventFont, the margin at the sides sidesMargin, the widths of the date and the times the parameter EPGSingleColumnSpecs.
+- param: {name: "width"}
+- param: {name: "height"}
+- include:
+    file: "screenpart_CxEPGFade"
+    position: "0,0"
+    width: "$width"
+    height: "$height"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,45"
+    render: "Label"
+    size: "900,46"
+    source: "Title"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    halign: "right"
+    position: "1624,45"
+    render: "Label"
+    size: "200,46"
+    source: "global.CurrentTime"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ClockToText"
+          text: "Default"
+# the events found: nine rows of 88
+- widget:
+    EventFont: "cx_body"
+    backgroundColor: "cx_epg_dim"
+    backgroundColorSelected: "cx_focus"
+    foregroundColor: "cx_text_2"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadius: "$radius_cx_focus"
+    itemHeight: "88"
+    name: "list"
+    pager: true
+    position: "96,140"
+    scrollbarMode: "showNever"
+    sidesMargin: "24"
+    size: "1040,819"
+    transparent: "1"
+    zPosition: "1"
+# the service of the selected event: its picon and its transponder
+- widget:
+    position: "1176,150"
+    render: "Picon"
+    size: "160,96"
+    source: "Service"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServiceName"
+          text: "Reference"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_text_2"
+    position: "1364,150"
+    render: "Label"
+    size: "460,96"
+    source: "Service"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "TransponderInfo"
+# the selected event: its date, time, length and name
+- include:
+    file: "screenpart_CxEPGEvent"
+    position: "0,0"
+    width: "$width"
+    height: "$height"
+# its description, which runs on when it is longer than the place
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_body"
+    foregroundColor: "cx_text_2"
+    halign: "left"
+    options: "movetype=swimming,direction=top,startdelay=4000,pause=3000,steptime=50,pagelength=0,wrap,repeat=1"
+    position: "1176,622"
+    render: "COCRunningText"
+    size: "648,324"
+    source: "Event"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "FullDescription"
+# the keys: the ones with a text
+- include:
+    file: "screenpart_CxKeyBar"
+    position: "96,1004"
+    width: "1728"
+    height: "36"

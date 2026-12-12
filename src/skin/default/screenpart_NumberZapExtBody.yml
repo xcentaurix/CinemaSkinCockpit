@@ -1,0 +1,24 @@
+# the content of the screen NumberZapExt, cinema design: the picon of the channel, its number and name next to it
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_window"
+    cornerRadius: "$radius_cx_card"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-11"
+- widget:
+    alphatest: "blend"
+    name: "chPicon"
+    position: "30,12"
+    scale: "1"
+    size: "220,132"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_entry"
+    foregroundColor: "cx_text"
+    name: "chNumName"
+    position: "290,0"
+    size: "$width-320,$height"
+    transparent: "1"
+    valign: "center"

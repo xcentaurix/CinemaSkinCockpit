@@ -1,0 +1,43 @@
+# the content of the screen Volume, cinema design: a rounded plane with the speaker, a thick bar and the value in large type
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_window"
+    cornerRadius: "$radius_cx_card"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-11"
+- ePixmap:
+    alphatest: "blend"
+    pixmap: "menu/audio_icon.svg"
+    position: "32,29"
+    size: "42,38"
+    zPosition: "-9"
+# the bar over its track
+- eLabel:
+    backgroundColor: "md_surface_container_highest"
+    cornerRadius: "$radius_bar_thin"
+    position: "100,44"
+    size: "$width-240,8"
+    zPosition: "1"
+- widget:
+    backgroundColor: "md_surface_container_highest"
+    cornerRadius: "$radius_bar_thin"
+    foregroundColor: "cx_accent"
+    name: "Volume"
+    orientation: "orLeftToRight"
+    position: "100,44"
+    size: "$width-240,8"
+    zPosition: "2"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_entry"
+    foregroundColor: "cx_text"
+    halign: "right"
+    position: "$width-128,0"
+    render: "VolumeText"
+    size: "96,$height"
+    source: "global.CurrentTime"
+    transparent: "1"
+    valign: "center"
+    zPosition: "20"

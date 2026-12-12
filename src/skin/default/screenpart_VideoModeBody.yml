@@ -1,0 +1,18 @@
+# the content of the screen VideoMode, cinema design
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_window"
+    cornerRadius: "$radius_cx_card"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-11"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    name: "videomode"
+    position: "32,0"
+    size: "$width-64,$height"
+    transparent: "1"
+    valign: "center"

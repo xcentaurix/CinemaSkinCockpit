@@ -1,0 +1,11 @@
+# The dark panel of the EPG of a service in the cinema design (screenpart_CxEPGBody, screenpart_CxEPGSearchBody): one flat
+# rectangle over the whole screen behind the list at the left and the selected event at the right, so that there is no edge
+# between them. The unselected rows of the list have the same colour (backgroundColor of the list): a row overwrites what is
+# behind it, alpha included, and a row with another colour than the panel shows as a card with dark corners.
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_epg_dim"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-10"

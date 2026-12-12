@@ -1,0 +1,149 @@
+# The md_ colors of Common with the values of the cinema design (this file is found before the one of Common). The surfaces are
+# 15 % transparent (26), all alike, so that a window and the panels and lists on it show the picture through them in the same
+# way: they replace each other, they do not add up. md_surface_solid is the one that hides what is behind it. The names
+# are the roles that the shared parts and the screens use: a screen that has no cinema layout of its own gets the cinema
+# colors through them. The cx_ colors (cinema_colors.yml) are for what has one. #TTRRGGBB, TT is the transparency.
+#
+# The skins of the plugins define these names too, with the values of Common, and enigma2 keeps the last definition:
+# plugin.py puts these back (keepColors).
+colors:
+  children:
+    # the surfaces: the ground of the cinema design, and the steps above it for panels
+    - color:
+        name: "md_surface"
+        value: "#2607090E"
+    - color:
+        name: "md_surface_solid"
+        value: "#0007090E"
+    - color:
+        name: "md_surface_container_lowest"
+        value: "#26040508"
+    - color:
+        name: "md_surface_container_low"
+        value: "#2610141C"
+    - color:
+        name: "md_surface_container"
+        value: "#26161B25"
+    - color:
+        name: "md_surface_container_high"
+        value: "#261C212B"
+    - color:
+        name: "md_surface_container_highest"
+        value: "#262A2F3A"
+    - color:
+        name: "md_scrim"
+        value: "#7F07090E"
+    - color:
+        name: "md_surface_overlay_soft"
+        value: "#1807090E"
+    - color:
+        name: "md_surface_overlay"
+        value: "#2D07090E"
+    - color:
+        name: "md_surface_overlay_strong"
+        value: "#FA07090E"
+    - color:
+        name: "md_outline"
+        value: "#00727B8C"
+    - color:
+        name: "md_outline_variant"
+        value: "#002A2F3A"
+    - color:
+        name: "md_on_surface"
+        value: "#00FFFFFF"
+    - color:
+        name: "md_on_surface_variant"
+        value: "#00AEB6C4"
+    # the selected entry: the focus color with white text
+    - color:
+        name: "md_inverse_surface"
+        value: "#003B5BFF"
+    - color:
+        name: "md_inverse_on_surface"
+        value: "#00FFFFFF"
+    # the accent on the selected entry (a progress bar, the time that remains)
+    - color:
+        name: "md_inverse_primary"
+        value: "#00DCE3FF"
+    - color:
+        name: "md_primary"
+        value: "#009DB4FF"
+    - color:
+        name: "md_on_primary"
+        value: "#00071238"
+    - color:
+        name: "md_primary_container"
+        value: "#00283FA8"
+    - color:
+        name: "md_primary_container_translucent"
+        value: "#25283FA8"
+    - color:
+        name: "md_primary_container_soft"
+        value: "#08283FA8"
+    - color:
+        name: "md_on_primary_container"
+        value: "#00FFFFFF"
+    - color:
+        name: "md_secondary"
+        value: "#00AEB6C4"
+    - color:
+        name: "md_secondary_container"
+        value: "#00475069"
+    - color:
+        name: "md_on_secondary_container"
+        value: "#00FFFFFF"
+    - color:
+        name: "md_tertiary"
+        value: "#007FD6C8"
+    - color:
+        name: "md_success"
+        value: "#0081C995"
+    - color:
+        name: "md_success_container"
+        value: "#002B4438"
+    - color:
+        name: "md_on_success_container"
+        value: "#00C4EED0"
+    - color:
+        name: "md_warning"
+        value: "#00FFB74D"
+    - color:
+        name: "md_warning_container"
+        value: "#006B3F00"
+    - color:
+        name: "md_on_warning_container"
+        value: "#00FFDDB3"
+    # the warning and the error as text on the selected entry, which is dark enough for light colors
+    - color:
+        name: "md_inverse_warning"
+        value: "#00FFDDB3"
+    - color:
+        name: "md_error"
+        value: "#00F28B82"
+    - color:
+        name: "md_error_container"
+        value: "#00582D35"
+    - color:
+        name: "md_on_error_container"
+        value: "#00F9DEDC"
+    - color:
+        name: "md_inverse_error"
+        value: "#00FFD9D6"
+    - color:
+        name: "md_key_red"
+        value: "#00F28B82"
+    - color:
+        name: "md_key_green"
+        value: "#0081C995"
+    - color:
+        name: "md_key_yellow"
+        value: "#00FDD663"
+    - color:
+        name: "md_key_blue"
+        value: "#008AB4F8"
+    - color:
+        name: "md_shadow"
+        value: "#00000000"
+    - color:
+        name: "md_transparent"
+        value: "#FF000000"

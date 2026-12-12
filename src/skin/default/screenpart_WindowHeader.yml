@@ -1,0 +1,34 @@
+# The header of a window in the cinema design (this file is found before the one of Common): the title large and white,
+# the path above it in the accent color, the time at the end. window_inset_x inside the window.
+- param: {name: "width"}
+- param: {name: "height"}
+- table:
+    width: "$width"
+    columns: ["$window_inset_x", "*", 120, "$window_inset_x"]
+    rows: [8, "$window_header_height-10"]
+    body:
+      - row:
+          - cell: {colspan: 4}
+      - row:
+          - cell: {}
+          - cell:
+              children:
+                - widget:
+                    addon: "ScreenHeader"
+                    backgroundColor: "md_surface"
+                    connection: "Image,Title,ScreenPath"
+                    pathFont: "cx_caption"
+                    pathForegroundColor: "cx_accent_text"
+                    titleFont: "cx_window_subtitle"
+                    titleForegroundColor: "cx_text"
+                    titleSingleFont: "cx_window_title"
+          - cell:
+              children:
+                - include:
+                    file: "screenpart_Clock"
+                    position: "0,0"
+                    width: "e"
+                    height: "e"
+                    clock_background: "md_surface"
+                    clock_font: "cx_label"
+          - cell: {}

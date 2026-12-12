@@ -1,0 +1,258 @@
+# The TV guide in the cinema design, over a fade of the whole picture, from top to bottom: the selected programme (its
+# times, the time it has left and its channel; the title, large; its description) with the clock; the time scale; six
+# channels with their programmes as rounded cells; the pager and the keys.
+# The cells, the start time under their titles and the progress of what is on now are drawn by the enigma2 of this fork
+# (the attributes Entry... and TimelineFlat); another enigma2 ignores them and draws its usual grid here.
+# GraphicalEPG and GraphicalEPGPIG are both this: the picture is behind all of it, so there is no small picture.
+# The positions are those of the 1920x1080 screen, 96 px from the left and the right.
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundGradient: "cx_epg_fade_0,cx_epg_fade_1,vertical,0"
+    position: "0,0"
+    size: "1920,324"
+    zPosition: "-10"
+- eLabel:
+    backgroundGradient: "cx_epg_fade_1,cx_scrim_2,vertical,0"
+    position: "0,324"
+    size: "1920,108"
+    zPosition: "-10"
+- eLabel:
+    backgroundColor: "cx_scrim_2"
+    position: "0,432"
+    size: "1920,648"
+    zPosition: "-10"
+# the selected programme
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    position: "96,52"
+    render: "Label"
+    size: "84,44"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "StartTime"
+      - convert:
+          type: "ClockToText"
+          text: "Default"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    position: "182,52"
+    render: "Label"
+    size: "120,44"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "EndTime"
+      - convert:
+          type: "ClockToText"
+          text: "Format:– %H:%M"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    position: "326,52"
+    render: "Label"
+    size: "170,44"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "Remaining"
+      - convert:
+          type: "RemainingToText"
+          text: "InMinutes"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_text_2"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "520,52"
+    render: "Label"
+    size: "900,44"
+    source: "Service"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServiceName"
+          text: "Name"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    halign: "right"
+    position: "1624,48"
+    render: "Label"
+    size: "200,52"
+    source: "global.CurrentTime"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ClockToText"
+          text: "Default"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_dialog"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,108"
+    render: "Label"
+    size: "1728,100"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "Name"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_body"
+    foregroundColor: "cx_text_2"
+    ellipsis: "1"
+    position: "96,224"
+    render: "Label"
+    size: "1200,126"
+    source: "Event"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "FullDescription"
+# the time scale: the day over the channels, the times over the programmes
+- widget:
+    TimelineFlat: "1"
+    TimelineFont: "cx_value"
+    foregroundColor: "cx_text_3"
+    itemHeight: "40"
+    name: "timeline_text"
+    position: "96,396"
+    size: "1728,40"
+    transparent: "1"
+    zPosition: "1"
+# the current time: a line along the grid
+- widget:
+    alphatest: "blend"
+    name: "timeline_now"
+    pixmap: "window/cx-timeline-now.png"
+    position: "96,440"
+    scale: "1"
+    size: "3,536"
+    zPosition: "3"
+# the grid: the rows are 88 high, the last 8 of them the gap
+- widget:
+    EntryBackgroundColor: "cx_card_solid"
+    EntryBackgroundColorNow: "cx_epg_now"
+    EntryBackgroundColorNowSelected: "cx_focus"
+    EntryBackgroundColorPast: "cx_epg_past"
+    EntryBackgroundColorSelected: "cx_focus"
+    EntryCornerRadius: "$radius_cx_cell"
+    EntryFontGraphical: "cx_epg_title"
+    EntryForegroundColor: "cx_text"
+    EntryForegroundColorNow: "cx_text"
+    EntryForegroundColorNowSelected: "cx_text"
+    EntryForegroundColorPast: "cx_text_3"
+    EntryForegroundColorSelected: "cx_text"
+    EntryGap: "8"
+    EntryProgressBackgroundColor: "cx_card_track"
+    EntryProgressBackgroundColorSelected: "cx_focus_track"
+    EntryProgressColor: "cx_accent"
+    EntryProgressColorSelected: "cx_text"
+    EntryProgressHeight: "5"
+    EntryTimeFontGraphical: "cx_epg_time"
+    EntryTimeForegroundColor: "cx_text_3"
+    EntryTimeForegroundColorSelected: "cx_text_2"
+    EventBorderWidth: "0"
+    EventNamePadding: "18"
+    EventTextSidesMargin: "0"
+    RecordBackgroundColor: "cx_epg_record"
+    RecordBackgroundColorSelected: "cx_focus"
+    RecordForegroundColor: "cx_text"
+    RecordForegroundColorSelected: "cx_text"
+    ServiceBackgroundColor: "md_transparent"
+    ServiceBackgroundColorNow: "md_transparent"
+    ServiceBorderWidth: "0"
+    ServiceFontGraphical: "cx_epg_channel"
+    ServiceForegroundColor: "cx_text"
+    ServiceForegroundColorNow: "cx_accent_text"
+    ServiceNamePadding: "8"
+    ServiceNumberPadding: "8"
+    ZapBackgroundColor: "cx_epg_zap"
+    ZapBackgroundColorSelected: "cx_focus"
+    ZapForegroundColor: "cx_text"
+    ZapForegroundColorSelected: "cx_text"
+    enableWrapAround: "1"
+    itemHeight: "88"
+    name: "list"
+    position: "96,448"
+    scrollbarMode: "showNever"
+    size: "1728,528"
+    transparent: "1"
+    zPosition: "1"
+# while the programmes are read
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text_2"
+    halign: "center"
+    name: "lab1"
+    position: "96,682"
+    size: "1728,60"
+    transparent: "1"
+    valign: "center"
+    zPosition: "4"
+# the bouquets (TV key), over the grid
+- widget:
+    backgroundColor: "cx_card_solid"
+    backgroundColorSelected: "cx_focus"
+    borderWidth: "0"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadius: "$radius_cx_pill"
+    itemHeight: "66"
+    name: "bouquetlist"
+    position: "96,448"
+    scrollbarMode: "showNever"
+    size: "600,528"
+    transparent: "0"
+    zPosition: "100"
+- include:
+    file: "screenpart_Pager"
+    position: "96,1010"
+    width: "240"
+    height: "25"
+    connection: "list"
+# the keys: the ones with a text
+- include:
+    file: "screenpart_CxKeyBar"
+    position: "360,1004"
+    width: "1464"
+    height: "36"

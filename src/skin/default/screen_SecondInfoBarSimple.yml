@@ -1,0 +1,9 @@
+screen:
+  name: "SecondInfoBarSimple"
+  title: "Second InfoBar"
+  children:
+    - include:
+        file: "screenpart_CxDetailsBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

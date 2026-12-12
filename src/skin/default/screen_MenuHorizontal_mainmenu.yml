@@ -1,0 +1,14 @@
+# The main menu in the cinema design, over the full picture. Screens/Menu.py asks for MenuHorizontal_<id> before
+# MenuHorizontal while "Menu style" is "Horizontal", so only the main menu gets this screen; the other menus keep the
+# grid of screen_MenuHorizontal.
+screen:
+  name: "MenuHorizontal_mainmenu"
+  position: "0,0"
+  size: "1920,1080"
+  title: "Main Menu"
+  children:
+    - include:
+        file: "screenpart_CxMainMenuBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

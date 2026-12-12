@@ -1,0 +1,13 @@
+# the volume, at the top in the middle (screenpart_VolumeBody)
+screen:
+  name: "Volume"
+  position: "$screen_center-320,48"
+  size: "640,96"
+  title: "Volume"
+  zPosition: "1"
+  children:
+    - include:
+        file: "screenpart_VolumeBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

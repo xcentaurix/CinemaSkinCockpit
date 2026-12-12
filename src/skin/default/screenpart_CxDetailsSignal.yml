@@ -1,0 +1,168 @@
+# The technical details of the service, in the two lines under screenpart_CxDetailsBody: how it is received with the signal
+# (SNR, AGC, bit errors) at the end of the line; then the encryption in use and, for a stream, its address.
+- param: {name: "width"}
+- param: {name: "height"}
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text_3"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,992"
+    render: "Label"
+    size: "1080,32"
+    source: "session.CurrentService"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "PliExtraInfo"
+          text: "ServiceInfo"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text_3"
+    halign: "right"
+    position: "1196,992"
+    render: "FixedLabel"
+    size: "70,32"
+    source: "session.FrontendStatus"
+    text: "SNR"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "FrontendInfo"
+          text: "SNR"
+      - convert:
+          type: "ConditionalShowHide"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    position: "1276,992"
+    render: "Label"
+    size: "120,32"
+    source: "session.FrontendStatus"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "FrontendInfo"
+          text: "SNRdB"
+      - convert:
+          type: "ConditionalShowHide"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text_3"
+    halign: "right"
+    position: "1402,992"
+    render: "FixedLabel"
+    size: "70,32"
+    source: "session.FrontendStatus"
+    text: "AGC"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "FrontendInfo"
+          text: "AGC"
+      - convert:
+          type: "ConditionalShowHide"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    position: "1482,992"
+    render: "Label"
+    size: "90,32"
+    source: "session.FrontendStatus"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "FrontendInfo"
+          text: "AGC"
+      - convert:
+          type: "ConditionalShowHide"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text_3"
+    halign: "right"
+    position: "1578,992"
+    render: "FixedLabel"
+    size: "70,32"
+    source: "session.FrontendStatus"
+    text: "BER"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "FrontendInfo"
+          text: "BER"
+      - convert:
+          type: "ConditionalShowHide"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text"
+    halign: "right"
+    noWrap: "1"
+    position: "1658,992"
+    render: "Label"
+    size: "166,32"
+    source: "session.FrontendStatus"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "FrontendInfo"
+          text: "BER"
+      - convert:
+          type: "ConditionalShowHide"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text_3"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,1028"
+    render: "Label"
+    size: "856,32"
+    source: "session.CurrentService"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "CryptoInfo"
+          text: "FullInfo"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_text_3"
+    halign: "right"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "968,1028"
+    render: "Label"
+    size: "856,32"
+    source: "session.CurrentService"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServiceName"
+          text: "StreamUrl"

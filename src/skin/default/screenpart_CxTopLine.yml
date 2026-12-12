@@ -1,0 +1,37 @@
+# The top line of a cinema screen, on a fade from the top: the title of the screen at the left, the clock at the right.
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundGradient: "cx_scrim_1,cx_scrim_0,vertical,0"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-10"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,48"
+    render: "Label"
+    size: "$width-480,46"
+    source: "Title"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    halign: "right"
+    position: "$width-296,48"
+    render: "Label"
+    size: "200,46"
+    source: "global.CurrentTime"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ClockToText"
+          text: "Default"

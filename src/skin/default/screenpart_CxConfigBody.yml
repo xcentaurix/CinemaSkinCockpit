@@ -1,0 +1,151 @@
+# The settings in the cinema design: where you are, the title and the help for the selected setting at the left; the
+# settings at the right, seven large rows; the pager and the keys that do something under them. The positions are those
+# of the 1920x1080 screen, 96 px from the left and the right.
+#
+# A screen has either "config" or "list", and gives its description and footnote either as a widget (Button, Label) or
+# as a source (StaticText): both are here, over each other, and what the screen does not have is not shown. The
+# introduction is not shown either (size 0).
+#
+# The lists are transparent and only round the selected row (itemCornerRadiusSelected): an itemCornerRadius would paint
+# the other rows too and cover the fade. enigma2 draws the label and the value of a setting in the same colour, 15 px
+# inside the row.
+- param: {name: "width"}
+- param: {name: "height"}
+- include:
+    file: "screenpart_CxScrimSide"
+    position: "0,0"
+    width: "$width"
+    height: "$height"
+# where you are, and the title (two lines if it needs them)
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,96"
+    render: "Label"
+    size: "620,40"
+    source: "ScreenPath"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_title"
+    foregroundColor: "cx_text"
+    ellipsis: "1"
+    position: "96,148"
+    render: "Label"
+    size: "620,276"
+    source: "Title"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1"
+# the help for the selected setting, down to the footnote
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_body"
+    foregroundColor: "cx_text_2"
+    name: "description"
+    objectTypes: "description,Button,Label"
+    position: "96,448"
+    size: "620,464"
+    transparent: "1"
+    valign: "bottom"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_body"
+    foregroundColor: "cx_text_2"
+    objectTypes: "description,StaticText"
+    position: "96,448"
+    render: "Label"
+    size: "620,464"
+    source: "description"
+    transparent: "1"
+    valign: "bottom"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_accent_text"
+    name: "footnote"
+    objectTypes: "footnote,Button,Label"
+    position: "96,924"
+    size: "620,68"
+    transparent: "1"
+    valign: "top"
+    zPosition: "5"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_accent_text"
+    objectTypes: "footnote,StaticText"
+    position: "96,924"
+    render: "Label"
+    size: "620,68"
+    source: "footnote"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1000"
+# the settings: seven rows of 104, 4 apart
+- widget:
+    backgroundColor: "cx_ground"
+    backgroundColorSelected: "cx_focus"
+    conditional: "config"
+    font: "cx_row"
+    foregroundColor: "cx_text"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadiusSelected: "$radius_cx_focus"
+    itemHeight: "104"
+    itemSpacing: "0,4"
+    name: "config"
+    position: "824,140"
+    scrollbarMode: "showNever"
+    secondFont: "cx_value"
+    separatorLineColor: "cx_card_solid"
+    size: "1000,752"
+    transparent: "1"
+    zPosition: "1"
+# a list instead of settings: its rows are drawn by the screen, for the usual row height
+- widget:
+    backgroundColor: "cx_ground"
+    backgroundColorSelected: "cx_focus"
+    conditional: "list"
+    font: "cx_row"
+    foregroundColor: "cx_text"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadiusSelected: "$radius_item"
+    itemHeight: "$list_item_height"
+    name: "list"
+    position: "824,140"
+    scrollbarMode: "showNever"
+    size: "1000,16*$list_item_height"
+    textOffset: "$list_indent,0"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    conditional: "introduction"
+    name: "introduction"
+    position: "824,140"
+    size: "0,0"
+- include:
+    file: "screenpart_Pager"
+    position: "824,908"
+    width: "1000"
+    height: "25"
+    connection: "config"
+- include:
+    file: "screenpart_Pager"
+    position: "824,908"
+    width: "1000"
+    height: "25"
+    connection: "list"
+# the keys: the ones with a text
+- include:
+    file: "screenpart_CxKeyBar"
+    position: "96,1004"
+    width: "1728"
+    height: "36"

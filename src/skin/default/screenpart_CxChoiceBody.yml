@@ -1,0 +1,163 @@
+# A list of choices (ChoiceBox) in the cinema design, like a question (screenpart_CxMessageBody): the screen is dimmed; in
+# a column in the middle of it the title, large, the text under it if there is one, the choices as rows and the
+# description of the selected one. A long question comes as the text with no title of its own: it takes the place of the
+# title. The applet places all of it, centred over the height of the screen; choices that do not fit scroll.
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_dim"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-10"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_dialog"
+    foregroundColor: "cx_text"
+    position: "460,96"
+    render: "Label"
+    size: "1000,200"
+    source: "Title"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_body"
+    foregroundColor: "cx_text_3"
+    name: "text"
+    position: "460,300"
+    size: "1000,0"
+    transparent: "1"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_card_solid"
+    backgroundColorSelected: "cx_focus"
+    enableWrapAround: "1"
+    foregroundColor: "cx_text"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadius: "$radius_cx_focus"
+    itemHeight: "80"
+    itemSpacing: "0,8"
+    name: "list"
+    position: "460,340"
+    size: "1000,520"
+    transparent: "1"
+    zPosition: "2"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_text_2"
+    name: "description"
+    position: "460,880"
+    size: "1000,0"
+    transparent: "1"
+    zPosition: "1"
+- include:
+    file: "screenpart_Pager"
+    position: "460,1040"
+    width: "1000"
+    height: "25"
+    connection: "list"
+# enigma2 lays an entry of a ChoiceList out for a row of 45 (parameters.yml: Choicelist*, which the context menus use
+# too): the applet centres its parts in the higher rows of this screen.
+# The code runs by exec in a method of the screen: a function or a generator in it would not see its variables.
+- applet:
+    type: "onLayoutFinish"
+    text: |
+      from enigma import ePoint, eSize, eListboxPythonMultiContent, RT_VALIGN_CENTER
+      from skin import parseFont, parseColor
+      left = 460
+      columnWidth = 1000
+      screenHeight = 1080
+      edge = 56
+      gap = 16
+      listGap = 48
+      rowHeight = 80
+      rowStep = rowHeight + 8
+      # the rows
+      self["list"].l.setFont(0, parseFont("cx_label"))
+      for index in range(len(self.list)):
+          entry = self.list[index]
+          parts = [entry[0]]
+          for part in entry[1:]:
+              part = list(part)
+              if part[0] == eListboxPythonMultiContent.TYPE_TEXT:
+                  if part[4] <= 4:
+                      # the line of a separator
+                      part[2] = rowHeight // 2
+                  else:
+                      part[2] = 0
+                      part[4] = rowHeight
+                      part[6] = part[6] | RT_VALIGN_CENTER
+              else:
+                  part[2] = (rowHeight - part[4]) // 2
+              parts.append(tuple(part))
+          self.list[index] = parts
+      selected = self["list"].getSelectedIndex()
+      self["list"].l.setList(self.list)
+      self["list"].moveToIndex(selected)
+      # the title and the text
+      titleRenderer = None
+      for renderer in self.renderer:
+          if getattr(renderer, "source", None) is self["Title"] and renderer.instance:
+              titleRenderer = renderer
+      text = self["text"]
+      textValue = text.getText().strip()
+      title = (self.getTitle() or "").strip()
+      textIsHeading = bool(textValue) and title in ("", "Choice Box", _("Choice Box"))
+      headingHeight = 0
+      subHeight = 0
+      if textIsHeading:
+          if titleRenderer:
+              titleRenderer.instance.hide()
+          for fontName, limit in (("cx_dialog", 300), ("cx_entry", 400), ("cx_body", 460)):
+              text.instance.setFont(parseFont(fontName))
+              text.instance.setForegroundColor(parseColor("cx_text"))
+              text.resize(columnWidth, screenHeight)
+              headingHeight = text.getSize()[1] + 20
+              if headingHeight <= limit:
+                  break
+          headingHeight = min(headingHeight, 460)
+      else:
+          if titleRenderer and title:
+              for fontName, limit in (("cx_dialog", 210), ("cx_entry", 300)):
+                  titleRenderer.instance.setFont(parseFont(fontName))
+                  titleRenderer.instance.resize(eSize(columnWidth, screenHeight))
+                  headingHeight = titleRenderer.instance.calculateSize().height() + 20
+                  if headingHeight <= limit:
+                      break
+              headingHeight = min(headingHeight, 300)
+          if textValue:
+              text.resize(columnWidth, screenHeight)
+              subHeight = min(text.getSize()[1] + 12, 320)
+      # the description of the selected choice, if any of them has one
+      descriptionHeight = 0
+      for entry in self.list:
+          if len(entry[0]) > 2 and entry[0][2] and isinstance(entry[0][2], str):
+              descriptionHeight = 100
+      above = headingHeight + (subHeight + gap if subHeight else 0)
+      if above:
+          above += listGap
+      below = descriptionHeight + gap if descriptionHeight else 0
+      room = screenHeight - 2 * edge - above - below
+      rows = max(1, min(len(self.list), (room + 8) // rowStep))
+      listHeight = rows * rowStep - 8
+      top = max(edge, (screenHeight - above - listHeight - below) // 2)
+      if textIsHeading:
+          text.move(left, top)
+          text.resize(columnWidth, headingHeight)
+      else:
+          if titleRenderer:
+              titleRenderer.instance.move(ePoint(left, top))
+              titleRenderer.instance.resize(eSize(columnWidth, headingHeight))
+          if subHeight:
+              text.move(left, top + headingHeight + gap)
+              text.resize(columnWidth, subHeight)
+          else:
+              text.resize(columnWidth, 0)
+      top += above
+      self["list"].instance.move(ePoint(left, top))
+      self["list"].instance.resize(eSize(columnWidth, listHeight))
+      if descriptionHeight:
+          self["description"].move(left, top + listHeight + gap)
+          self["description"].resize(columnWidth, descriptionHeight)

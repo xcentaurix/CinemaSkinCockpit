@@ -1,0 +1,10 @@
+screen:
+  name: "MessageBoxSimple"
+  title: "%s"
+  zPosition: "10"
+  children:
+    - include:
+        file: "screenpart_CxMessageBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

@@ -1,0 +1,122 @@
+# The EPG of a service in the cinema design, over the full picture: the picon, the bouquet and the service, and the clock at
+# the top; the events as rows at the left (the selected row in cx_focus); the selected
+# event at the right, both on one dark panel: its date, time and length, its name, its progress (what is on now), its
+# description. The pager and the keys at the bottom. The positions are those of the 1920x1080 screen, 96 px from the left
+# and the right.
+# The list is the EPGListSingle of enigma2: one font for the three columns; their widths are the parameter
+# EPGSingleColumnSpecs, the margin at the sides is sidesMargin, the font EventFont.
+- param: {name: "width"}
+- param: {name: "height"}
+- include:
+    file: "screenpart_CxEPGFade"
+    position: "0,0"
+    width: "$width"
+    height: "$height"
+# the top line: the picon of the service, the bouquet and the service (the title of the screen), the clock
+- widget:
+    position: "96,36"
+    render: "Picon"
+    size: "107,64"
+    source: "Service"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServiceName"
+          text: "Reference"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "232,45"
+    render: "Label"
+    size: "880,46"
+    source: "Title"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    halign: "right"
+    position: "1624,45"
+    render: "Label"
+    size: "200,46"
+    source: "global.CurrentTime"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ClockToText"
+          text: "Default"
+# the events: nine rows of 88
+- widget:
+    EventFont: "cx_body"
+    backgroundColor: "cx_epg_dim"
+    backgroundColorSelected: "cx_focus"
+    foregroundColor: "cx_text_2"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadius: "$radius_cx_focus"
+    itemHeight: "88"
+    name: "list"
+    pager: true
+    position: "96,140"
+    scrollbarMode: "showNever"
+    sidesMargin: "24"
+    size: "1040,819"
+    transparent: "1"
+    zPosition: "1"
+# the selected event: its date, time, length and name
+- include:
+    file: "screenpart_CxEPGEvent"
+    position: "0,0"
+    width: "$width"
+    height: "$height"
+# its progress: the track, the bar on it (empty for an event that has not begun)
+- eLabel:
+    alphaBlend: "1"
+    backgroundColor: "cx_track"
+    cornerRadius: "$radius_bar_thick"
+    position: "1176,622"
+    size: "648,8"
+    zPosition: "1"
+- widget:
+    cornerRadius: "$radius_bar_thick"
+    foregroundColor: "cx_accent"
+    position: "1176,622"
+    render: "Progress"
+    size: "648,8"
+    source: "Event"
+    transparent: "1"
+    zPosition: "2"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "Progress"
+# its description, which runs on when it is longer than the place
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_body"
+    foregroundColor: "cx_text_2"
+    halign: "left"
+    options: "movetype=swimming,direction=top,startdelay=4000,pause=3000,steptime=50,pagelength=0,wrap,repeat=1"
+    position: "1176,650"
+    render: "COCRunningText"
+    size: "648,296"
+    source: "Event"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "FullDescription"
+# the keys: the ones with a text
+- include:
+    file: "screenpart_CxKeyBar"
+    position: "96,1004"
+    width: "1728"
+    height: "36"

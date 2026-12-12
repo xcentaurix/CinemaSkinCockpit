@@ -1,0 +1,9 @@
+screen:
+  name: "MoviePlayer"
+  title: "InfoBar"
+  children:
+    - include:
+        file: "screenpart_CxPlayerBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

@@ -1,0 +1,9 @@
+# The fade of a cinema screen with content at the side: the picture shimmers through at the left, behind the large title,
+# and is almost gone at the right, behind the rows. No alphaBlend, like screenpart_CxScrimBottom.
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundGradient: "cx_side_0,cx_side_1,cx_side_2,horizontal,0"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-10"

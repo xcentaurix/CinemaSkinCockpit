@@ -1,0 +1,15 @@
+# the content of the screen Mute, cinema design: a rounded plane with the icon in the middle
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_window"
+    cornerRadius: "$radius_cx_card"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-11"
+- ePixmap:
+    alphatest: "blend"
+    pixmap: "icons/mute.svg"
+    position: "23,23"
+    size: "50,50"
+    zPosition: "12"

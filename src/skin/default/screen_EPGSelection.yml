@@ -1,0 +1,13 @@
+# The EPG of one service in the cinema design (EPGSelection): over the full picture, with the events at the left and the
+# selected event at the right. See screenpart_CxEPGBody.
+screen:
+  name: "EPGSelection"
+  position: "0,0"
+  size: "1920,1080"
+  title: "EPG Selection"
+  children:
+    - include:
+        file: "screenpart_CxEPGBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

@@ -1,0 +1,13 @@
+# The surface of a window in the cinema design (this file is found before the one of Common): one rounded plane in the
+# ground color, without a border and without a header bar of its own.
+screen:
+  name: "WindowBase"
+  children:
+    - param: {name: "width"}
+    - param: {name: "height"}
+    - eLabel:
+        backgroundColor: "cx_window"
+        cornerRadius: "$radius_window"
+        position: "0,0"
+        size: "$width,$height-20"
+        zPosition: "-11"

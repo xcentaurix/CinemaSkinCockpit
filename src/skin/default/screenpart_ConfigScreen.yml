@@ -1,0 +1,17 @@
+# The screens of settings (Setup and its family) in the cinema design, over the full picture. A screen that puts elements
+# of its own into a window takes screenpart_ConfigWindow instead.
+screen:
+  name: "ConfigScreen"
+  children:
+    - param: {name: "width"}
+    - param: {name: "height"}
+    - include:
+        file: "screenpart_CxConfigBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"
+    - include:
+        file: "screenpart_HelpWindow"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

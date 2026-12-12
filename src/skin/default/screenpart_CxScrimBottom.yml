@@ -1,0 +1,9 @@
+# The fade at the bottom of a cinema screen: from the picture (top) to the ground color (bottom), so that text on it is
+# readable on any picture. No alphaBlend: the color and its transparency go into the OSD as they are, over the video.
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundGradient: "cx_scrim_0,cx_scrim_1,cx_scrim_2,vertical,0"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-10"

@@ -1,0 +1,104 @@
+# A message or a question (MessageBox) in the cinema design: the screen is dimmed; in a column in the middle of it, one
+# under the other, the kind of the message (with the seconds it has left), the text, large, and the answers as rows.
+# The applet makes the text as large as it can be, and centres the three over the height of the screen. A list with more
+# answers than fit scrolls; the pager at the bottom of the screen says so.
+# There is no icon: the title says what kind of message it is. The screen still gets one, without a size.
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_dim"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-10"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "460,240"
+    render: "Label"
+    size: "1000,40"
+    source: "Title"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_dialog"
+    foregroundColor: "cx_text"
+    name: "text"
+    position: "460,300"
+    size: "1000,300"
+    transparent: "1"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_card_solid"
+    backgroundColorSelected: "cx_focus"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadius: "$radius_cx_focus"
+    itemHeight: "104"
+    itemSpacing: "0,12"
+    name: "list"
+    position: "460,640"
+    size: "1000,220"
+    textOffset: "40,0"
+    transparent: "1"
+    zPosition: "2"
+- include:
+    file: "screenpart_Pager"
+    position: "460,1040"
+    width: "1000"
+    height: "25"
+    connection: "list"
+- widget:
+    conditional: "icon"
+    name: "icon"
+    pixmaps: "icons/input_question.png,icons/input_info.png,icons/input_warning.png,icons/input_error.png,icons/input_message.svg"
+    position: "0,0"
+    size: "0,0"
+# the code runs by exec in a method of the screen: a function or a generator in it would not see its variables
+- applet:
+    type: "onLayoutFinish"
+    text: |
+      from enigma import ePoint, eSize
+      from skin import parseFont
+      left = 460
+      columnWidth = 1000
+      screenHeight = 1080
+      edge = 56
+      titleHeight = 40
+      titleGap = 16
+      listGap = 48
+      rowStep = 104 + 12
+      answers = len(self.list)
+      # the answers get at least this much, the text the rest
+      listMinimum = min(answers, 3) * rowStep + listGap if answers else 0
+      textMaximum = screenHeight - 2 * edge - titleHeight - titleGap - listMinimum
+      text = self["text"]
+      textHeight = 0
+      for fontName, limit in (("cx_dialog", 300), ("cx_entry", 450), ("cx_body", textMaximum)):
+          text.instance.setFont(parseFont(fontName))
+          text.resize(columnWidth, screenHeight)
+          textHeight = text.getSize()[1] + 20
+          if textHeight <= min(limit, textMaximum):
+              break
+      textHeight = min(textHeight, textMaximum)
+      listHeight = 0
+      if answers:
+          room = screenHeight - 2 * edge - titleHeight - titleGap - textHeight - listGap
+          rows = max(1, min(answers, (room + 12) // rowStep))
+          listHeight = rows * rowStep - 12
+      total = titleHeight + titleGap + textHeight + (listGap + listHeight if answers else 0)
+      top = max(edge, (screenHeight - total) // 2)
+      for renderer in self.renderer:
+          if getattr(renderer, "source", None) is self["Title"] and renderer.instance:
+              renderer.instance.move(ePoint(left, top))
+      top += titleHeight + titleGap
+      text.move(left, top)
+      text.resize(columnWidth, textHeight)
+      if answers:
+          self["list"].instance.move(ePoint(left, top + textHeight + listGap))
+          self["list"].instance.resize(eSize(columnWidth, listHeight))

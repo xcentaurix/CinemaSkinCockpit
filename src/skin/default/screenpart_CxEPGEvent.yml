@@ -1,0 +1,99 @@
+# The head of the selected event of the EPG of a service in the cinema design: its date, start and end time and length in a
+# line, under it its name (up to two lines). 648 wide at 1176, from y 430 to 608.
+- param: {name: "width"}
+- param: {name: "height"}
+# the selected event: date, start and end time, length
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    position: "1176,430"
+    render: "Label"
+    size: "120,36"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "StartTime"
+      - convert:
+          type: "ClockToText"
+          text: "ShortDate"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    position: "1296,430"
+    render: "Label"
+    size: "80,36"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "StartTime"
+      - convert:
+          type: "ClockToText"
+          text: "Format:%H:%M"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_accent_text"
+    noWrap: "1"
+    position: "1372,430"
+    render: "Label"
+    size: "150,36"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "EndTime"
+      - convert:
+          type: "ClockToText"
+          text: "Format:– %H:%M"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_value"
+    foregroundColor: "cx_text_2"
+    halign: "right"
+    noWrap: "1"
+    position: "1654,430"
+    render: "Label"
+    size: "170,36"
+    source: "Event"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventTime"
+          text: "Duration"
+      - convert:
+          type: "ClockToText"
+          text: "InMinutes"
+# its name
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_window_title"
+    foregroundColor: "cx_text"
+    ellipsis: "1"
+    position: "1176,474"
+    render: "Label"
+    size: "648,134"
+    source: "Event"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "Name"

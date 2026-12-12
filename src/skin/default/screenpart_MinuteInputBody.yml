@@ -1,0 +1,29 @@
+# the content of the screen MinuteInput, cinema design
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_window"
+    cornerRadius: "$radius_cx_card"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-11"
+- eLabel:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_text_3"
+    position: "32,0"
+    size: "160,$height"
+    text: "Seek"
+    transparent: "1"
+    valign: "center"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_entry"
+    foregroundColor: "cx_text"
+    halign: "right"
+    name: "minutes"
+    position: "192,0"
+    size: "$width-224,$height"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"

@@ -1,0 +1,13 @@
+# the mute sign (screenpart_MuteBody)
+screen:
+  name: "Mute"
+  position: "$screen_center-48,48"
+  size: "96,96"
+  title: "Mute"
+  zPosition: "10"
+  children:
+    - include:
+        file: "screenpart_MuteBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

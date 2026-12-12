@@ -1,0 +1,250 @@
+- fonts:
+    children:
+      # The text of every screen is Manrope too, under the names that the screens and enigma2 use. The scales give it the
+      # width of the Roboto it replaces (Manrope is wider: 0.478 against 0.455 of an em, medium 0.495 against 0.461), so
+      # what had room before still has.
+      - font:
+          filename: "fonts/Manrope-Medium.ttf"
+          name: "Regular"
+          scale: "85"
+      - font:
+          filename: "fonts/Manrope-Bold.ttf"
+          name: "Medium"
+          scale: "66"
+      - font:
+          filename: "fonts/Manrope-ExtraBold.ttf"
+          name: "Bold"
+          scale: "65"
+      - font:
+          filename: "fonts/Bignoodletitling.ttf"
+          name: "CAID"
+          scale: "100"
+      - font:
+          filename: "tuxtxt.ttf"
+          name: "Console"
+          scale: "100"
+      - font:
+          filename: "andale.ttf"
+          name: "Fixed"
+          scale: "100"
+      # Manrope (SIL Open Font License, fonts/Manrope-OFL.txt), the typeface of the cinema screens: the large titles need
+      # the heavy weights. Static files, enigma2 can't select a weight of a variable font. Scale 100: the sizes of the
+      # cx_ aliases are the pixel sizes of the design.
+      - font:
+          filename: "fonts/Manrope-Medium.ttf"
+          name: "CxMedium"
+          scale: "100"
+      - font:
+          filename: "fonts/Manrope-Bold.ttf"
+          name: "CxBold"
+          scale: "100"
+      - font:
+          filename: "fonts/Manrope-ExtraBold.ttf"
+          name: "CxHeavy"
+          scale: "100"
+      - alias:
+          font: "Regular"
+          name: "md_label_medium"
+          size: "20"
+      - alias:
+          font: "Regular"
+          name: "md_label_large"
+          size: "22"
+      - alias:
+          font: "Regular"
+          name: "md_body_small"
+          size: "26"
+      - alias:
+          font: "Regular"
+          name: "md_body_medium"
+          size: "28"
+      - alias:
+          font: "Regular"
+          name: "md_body_large"
+          size: "30"
+      - alias:
+          font: "Regular"
+          name: "md_title_large"
+          size: "34"
+      - alias:
+          font: "Regular"
+          name: "md_headline_medium"
+          size: "40"
+      - alias:
+          font: "Regular"
+          name: "md_display_small"
+          size: "50"
+      - alias:
+          font: "Regular"
+          name: "md_display_large"
+          size: "108"
+      - alias:
+          font: "Medium"
+          name: "md_label_small_emphasized"
+          size: "18"
+      - alias:
+          font: "Medium"
+          name: "md_title_small_emphasized"
+          size: "28"
+      - alias:
+          font: "Medium"
+          name: "md_title_medium_emphasized"
+          size: "30"
+      - alias:
+          font: "Medium"
+          name: "md_headline_small_emphasized"
+          size: "36"
+      - alias:
+          font: "Medium"
+          name: "md_headline_large_emphasized"
+          size: "42"
+      - alias:
+          font: "Medium"
+          name: "md_display_medium_emphasized"
+          size: "60"
+      # the cinema screens
+      - alias:
+          font: "CxHeavy"
+          name: "cx_hero"
+          size: "120"
+      - alias:
+          font: "CxHeavy"
+          name: "cx_title"
+          size: "100"
+      - alias:
+          font: "CxHeavy"
+          name: "cx_headline"
+          size: "92"
+      - alias:
+          font: "CxHeavy"
+          name: "cx_card_logo"
+          size: "36"
+      - alias:
+          font: "CxHeavy"
+          name: "cx_dialog"
+          size: "72"
+      - alias:
+          font: "CxHeavy"
+          name: "cx_entry"
+          size: "40"
+      - alias:
+          font: "CxMedium"
+          name: "cx_body"
+          size: "30"
+      - alias:
+          font: "CxBold"
+          name: "cx_label"
+          size: "30"
+      - alias:
+          font: "CxBold"
+          name: "cx_row"
+          size: "28"
+      - alias:
+          font: "CxMedium"
+          name: "cx_value"
+          size: "24"
+      - alias:
+          font: "CxBold"
+          name: "cx_card_title"
+          size: "23"
+      - alias:
+          font: "CxBold"
+          name: "cx_caption"
+          size: "20"
+      # the title of a window (screenpart_WindowHeader): alone, and with the path above it
+      - alias:
+          font: "CxHeavy"
+          name: "cx_window_title"
+          size: "48"
+      - alias:
+          font: "CxHeavy"
+          name: "cx_window_subtitle"
+          size: "36"
+      # the TV guide: the title and the start time in a cell, the channel
+      - alias:
+          font: "CxBold"
+          name: "cx_epg_title"
+          size: "26"
+      - alias:
+          font: "CxMedium"
+          name: "cx_epg_time"
+          size: "20"
+      - alias:
+          font: "CxHeavy"
+          name: "cx_epg_channel"
+          size: "26"
+      # classic PluginList (PluginDownloadBrowser): 0 = name, 1 = description, height = row height
+      - alias:
+          font: "Regular"
+          height: "80"
+          name: "PluginBrowser0"
+          size: "28"
+      - alias:
+          font: "Regular"
+          name: "PluginBrowser1"
+          size: "20"
+      # PartnerboxEntryList (Partnerbox): 1 = the font of the columns, the height of 0 = the row height
+      - alias:
+          font: "Regular"
+          height: "45"
+          name: "PartnerBoxEntryList0"
+          size: "28"
+      - alias:
+          font: "Regular"
+          name: "PartnerBoxEntryList1"
+          size: "28"
+      - alias:
+          font: "Console"
+          name: "console_font"
+          size: "27"
+      - alias:
+          font: "CAID"
+          name: "caid_font"
+          size: "36"
+
+# the files shared with the plugins (Common) use $md_... for the fonts: here the name of the alias
+- global:
+    name: "md_label_medium"
+    value: "md_label_medium"
+- global:
+    name: "md_label_large"
+    value: "md_label_large"
+- global:
+    name: "md_body_small"
+    value: "md_body_small"
+- global:
+    name: "md_body_medium"
+    value: "md_body_medium"
+- global:
+    name: "md_body_large"
+    value: "md_body_large"
+- global:
+    name: "md_title_large"
+    value: "md_title_large"
+- global:
+    name: "md_headline_medium"
+    value: "md_headline_medium"
+- global:
+    name: "md_display_small"
+    value: "md_display_small"
+- global:
+    name: "md_display_large"
+    value: "md_display_large"
+- global:
+    name: "md_label_small_emphasized"
+    value: "md_label_small_emphasized"
+- global:
+    name: "md_title_small_emphasized"
+    value: "md_title_small_emphasized"
+- global:
+    name: "md_title_medium_emphasized"
+    value: "md_title_medium_emphasized"
+- global:
+    name: "md_headline_small_emphasized"
+    value: "md_headline_small_emphasized"
+- global:
+    name: "md_headline_large_emphasized"
+    value: "md_headline_large_emphasized"
+- global:
+    name: "md_display_medium_emphasized"
+    value: "md_display_medium_emphasized"

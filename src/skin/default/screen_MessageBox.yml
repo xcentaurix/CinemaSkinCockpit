@@ -1,0 +1,10 @@
+# "%s" is the kind of the message (Question, Information, ...), which MessageBox puts in.
+screen:
+  name: "MessageBox"
+  title: "%s"
+  children:
+    - include:
+        file: "screenpart_CxMessageBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

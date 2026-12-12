@@ -1,0 +1,167 @@
+# Playing a recording, in the cinema design: like the info bar (screenpart_CxInfoBarBody), over a fade at the bottom of the
+# picture, from top to bottom: the state of the player (play, pause, wind) with the speed, and the short description of
+# the recording at the end of the line; its title, large; the progress with the cut marks; the position at the left, the
+# end time and the time that is left at the right.
+# The positions are those of the 1920x1080 screen, 96 px from the left and the right.
+- param: {name: "width"}
+- param: {name: "height"}
+- include:
+    file: "screenpart_CxScrimBottom"
+    position: "0,520"
+    width: "1920"
+    height: "560"
+# the state: its icon on a badge, the speed after it
+- eLabel:
+    backgroundColor: "cx_focus"
+    cornerRadius: "$radius_cx_pill"
+    position: "96,712"
+    size: "76,60"
+    zPosition: "1"
+- widget:
+    alphatest: "blend"
+    name: "statusicon"
+    pixmaps: "icons/pvr/play.svg,icons/pvr/pause.svg,icons/pvr/stop.svg,icons/pvr/ff.svg,icons/pvr/rew.svg,icons/pvr/slow.svg"
+    position: "114,722"
+    size: "40,40"
+    zPosition: "2"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    name: "speed"
+    noWrap: "1"
+    position: "192,712"
+    size: "140,60"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text_2"
+    halign: "right"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "360,712"
+    render: "Label"
+    size: "1464,60"
+    source: "session.Event_Now"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "ShortDescription"
+# the title: one line, as high as the line of the font (more than its size), else it is cut off
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_title"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,788"
+    render: "Label"
+    size: "1728,138"
+    source: "session.CurrentService"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServiceName"
+          text: "Name"
+# the progress: the track, the bar on it, the cut marks over both
+- eLabel:
+    alphaBlend: "1"
+    backgroundColor: "cx_track"
+    cornerRadius: "$radius_bar_thick"
+    position: "96,935"
+    size: "1728,10"
+    zPosition: "1"
+- widget:
+    cornerRadius: "$radius_bar_thick"
+    foregroundColor: "cx_accent"
+    position: "96,935"
+    render: "Progress"
+    size: "1728,10"
+    source: "session.CurrentService"
+    transparent: "1"
+    zPosition: "2"
+    children:
+      - convert:
+          type: "ServicePosition"
+          text: "Position"
+- widget:
+    cornerRadius: "$radius_bar_thick"
+    position: "96,935"
+    render: "PositionGauge"
+    size: "1728,10"
+    source: "session.CurrentService"
+    transparent: "1"
+    zPosition: "3"
+    children:
+      - convert:
+          type: "ServicePosition"
+          text: "Gauge"
+# the times
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    position: "96,965"
+    render: "Label"
+    size: "320,46"
+    source: "session.CurrentService"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServicePosition"
+          text: "Position"
+- eLabel:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text_3"
+    halign: "right"
+    position: "864,965"
+    size: "400,46"
+    text: "End time"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text_3"
+    noWrap: "1"
+    position: "1280,965"
+    render: "Label"
+    size: "160,46"
+    source: "session.CurrentService"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "COCServicePosition"
+          text: "EndTime,ShowNoSeconds"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_label"
+    foregroundColor: "cx_text"
+    halign: "right"
+    noWrap: "1"
+    position: "1464,965"
+    render: "Label"
+    size: "360,46"
+    source: "session.CurrentService"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServicePosition"
+          text: "Remaining"

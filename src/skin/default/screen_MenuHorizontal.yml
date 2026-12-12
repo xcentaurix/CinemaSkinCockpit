@@ -1,0 +1,10 @@
+# The sub menus. Screens/Menu.py uses this screen when the setting "Menu style" is "Horizontal", which the skin sets
+# while it is active (syncMenuStyle in plugin.py); the main menu has a screen of its own, MenuHorizontal_mainmenu.
+screen:
+  name: "MenuHorizontal"
+  children:
+    - include:
+        file: "screenpart_CxSubMenuBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

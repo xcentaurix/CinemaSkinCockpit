@@ -1,0 +1,10 @@
+# The keys of a cinema screen that do something, with their texts, at the right end of the line: the standard key bar, the
+# same one the windows have at the bottom (screenpart_WindowFooter), so that all screens show their keys alike. The
+# includer places it.
+- param: {name: "width"}
+- param: {name: "height"}
+- include:
+    file: "screenpart_WindowFooter"
+    position: "0,0"
+    width: "$width"
+    height: "$height"

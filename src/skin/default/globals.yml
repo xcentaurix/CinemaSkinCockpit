@@ -1,0 +1,25 @@
+# the key icons of the button bar (Common/screenpart_ButtonsBar): in the directory of this skin
+- global:
+    name: "buttons_dir"
+    value: "buttons"
+
+# the corners of the cards of the cinema screens
+- global:
+    name: "radius_cx_card"
+    value: "28"
+
+# the corners of the badge with the state of the player
+- global:
+    name: "radius_cx_pill"
+    value: "16"
+
+# the corners of the cells of the TV guide
+- global:
+    name: "radius_cx_cell"
+    value: "18"
+
+# the corners of the selected row of a cinema list
+- global:
+    name: "radius_cx_focus"
+    value: "32"
+

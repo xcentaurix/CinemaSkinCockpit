@@ -1,0 +1,96 @@
+# The channel list in the cinema design, over the full picture: the title and the clock at the top; the selected service
+# large above the fade (its name, the event on it, the description); the row of cards at the bottom (the template "cards"
+# of servicelisttemplates); the key bar at the bottom (the colour keys with their texts: all, satellites, providers, favourites).
+# No picture in picture.
+# The positions are those of the 1920x1080 screen, 96 px from the left and the right.
+- param: {name: "width"}
+- param: {name: "height"}
+- include:
+    file: "screenpart_CxTopLine"
+    position: "0,0"
+    width: "$width"
+    height: "240"
+- include:
+    file: "screenpart_CxScrimBottom"
+    position: "0,260"
+    width: "$width"
+    height: "820"
+# the selected service
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_row"
+    foregroundColor: "cx_text_2"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,326"
+    render: "Label"
+    size: "1200,46"
+    source: "ServiceEvent"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "ServiceName"
+          text: "NameOnly"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_headline"
+    foregroundColor: "cx_text"
+    noWrap: "1"
+    ellipsis: "1"
+    position: "96,376"
+    render: "Label"
+    size: "1728,128"
+    source: "ServiceEvent"
+    transparent: "1"
+    valign: "center"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "Name"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_body"
+    foregroundColor: "cx_text_2"
+    ellipsis: "1"
+    position: "96,514"
+    render: "Label"
+    size: "1100,84"
+    source: "ServiceEvent"
+    transparent: "1"
+    valign: "top"
+    zPosition: "1"
+    children:
+      - convert:
+          type: "EventName"
+          text: "FullDescription"
+# the services: as high as the card of the selection, and wider than the screen: seven cards of 300, 48 apart. It starts
+# left of the screen so that the selection, the second card, begins at 96 like the texts above it (-214 + 348 - 37); the
+# card before it and the last one run off the edges and so say that there are more. The size of the cards is in the
+# template; the colours here are those of the selection behind a card or a marker
+- widget:
+    backgroundColor: "cx_ground"
+    backgroundColorMarked: "cx_card_marked"
+    backgroundColorMarkedSelected: "md_success"
+    backgroundColorSelected: "cx_focus"
+    enableWrapAround: "1"
+    foregroundColor: "cx_text"
+    foregroundColorMarkedSelected: "md_inverse_on_surface"
+    foregroundColorSelected: "cx_text"
+    itemCornerRadius: "$radius_cx_card"
+    name: "list"
+    position: "-214,690"
+    serviceInfoFont: "cx_caption"
+    serviceNameFont: "cx_card_title"
+    serviceNumberFont: "cx_caption"
+    size: "2388,308"
+    transparent: "1"
+    zPosition: "1"
+# the keys: the ones with a text, right-aligned on the line at the bottom that all cinema screens use
+- include:
+    file: "screenpart_CxKeyBar"
+    position: "96,1004"
+    width: "1728"
+    height: "36"

@@ -1,0 +1,39 @@
+# the content of the screen NumberZap, cinema design: the number that is typed very large, what it leads to next to it
+- param: {name: "width"}
+- param: {name: "height"}
+- eLabel:
+    backgroundColor: "cx_window"
+    cornerRadius: "$radius_cx_card"
+    position: "0,0"
+    size: "$width,$height"
+    zPosition: "-11"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_dialog"
+    foregroundColor: "cx_text"
+    halign: "left"
+    name: "number"
+    position: "40,0"
+    size: "230,$height"
+    transparent: "1"
+    valign: "center"
+- widget:
+    backgroundColor: "cx_ground"
+    font: "cx_caption"
+    foregroundColor: "cx_accent_text"
+    name: "channel"
+    position: "300,30"
+    size: "$width-340,34"
+    transparent: "1"
+    valign: "center"
+- widget:
+    backgroundColor: "cx_ground"
+    ellipsis: "1"
+    font: "cx_entry"
+    foregroundColor: "cx_text"
+    name: "servicename"
+    noWrap: "1"
+    position: "300,68"
+    size: "$width-340,60"
+    transparent: "1"
+    valign: "center"

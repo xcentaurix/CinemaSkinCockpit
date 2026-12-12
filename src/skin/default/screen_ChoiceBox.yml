@@ -1,0 +1,9 @@
+screen:
+  name: "ChoiceBox"
+  title: "Choice Box"
+  children:
+    - include:
+        file: "screenpart_CxChoiceBody"
+        position: "0,0"
+        width: "$width"
+        height: "$height"

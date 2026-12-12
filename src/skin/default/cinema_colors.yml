@@ -1,0 +1,116 @@
+# The colors of the cinema screens (docs/cinema-redesign-plan.md): the picture fills the screen, the content lies on a fade
+# of the ground color, one accent. #TTRRGGBB, TT is the transparency (00 opaque).
+colors:
+  children:
+    - color:
+        name: "cx_ground"
+        value: "#0007090E"
+    # the surface of a window: the ground, the picture showing through a little (15 %)
+    - color:
+        name: "cx_window"
+        value: "#2607090E"
+    # the focused card or row
+    - color:
+        name: "cx_focus"
+        value: "#003B5BFF"
+    # progress bars
+    - color:
+        name: "cx_accent"
+        value: "#007C98FF"
+    - color:
+        name: "cx_accent_text"
+        value: "#009DB4FF"
+    - color:
+        name: "cx_text"
+        value: "#00FFFFFF"
+    - color:
+        name: "cx_text_2"
+        value: "#00E3E6EC"
+    - color:
+        name: "cx_text_3"
+        value: "#00AEB6C4"
+    # translucent: needs alphaBlend, else it replaces the fade below it and the picture shows through
+    - color:
+        name: "cx_card"
+        value: "#E0FFFFFF"
+    # as good as transparent, for a list template, where #FF...... is not a color
+    - color:
+        name: "cx_card_none"
+        value: "#FEFFFFFF"
+    # the cards of the channel list. Opaque: a list template fills without blending
+    - color:
+        name: "cx_card_solid"
+        value: "#002A2F3A"
+    # a card marked in the edit mode
+    - color:
+        name: "cx_card_marked"
+        value: "#00475069"
+    # the empty part of the progress bar on a card, on the focused card: white at 28 % over the card, mixed here
+    - color:
+        name: "cx_card_track"
+        value: "#00666A72"
+    - color:
+        name: "cx_focus_track"
+        value: "#007289FF"
+    - color:
+        name: "cx_track"
+        value: "#C2FFFFFF"
+    # the three colors of the fade, from the picture to the content
+    - color:
+        name: "cx_scrim_0"
+        value: "#FF07090E"
+    - color:
+        name: "cx_scrim_1"
+        value: "#4D07090E"
+    - color:
+        name: "cx_scrim_2"
+        value: "#0A07090E"
+    # the three colors of the fade at the side, from the left to the right
+    - color:
+        name: "cx_side_0"
+        value: "#6107090E"
+    - color:
+        name: "cx_side_1"
+        value: "#1407090E"
+    - color:
+        name: "cx_side_2"
+        value: "#0807090E"
+    # the fade over the whole picture, for a screen full of text: from the top, through a quarter down, to the bottom
+    - color:
+        name: "cx_full_0"
+        value: "#CC07090E"
+    - color:
+        name: "cx_full_1"
+        value: "#2607090E"
+    - color:
+        name: "cx_full_2"
+        value: "#0807090E"
+    # the TV guide: the fade behind it (it ends in cx_scrim_2), and its cells besides cx_card_solid and cx_focus: on now,
+    # over, to be recorded, to be switched to
+    - color:
+        name: "cx_epg_fade_0"
+        value: "#7307090E"
+    - color:
+        name: "cx_epg_fade_1"
+        value: "#1F07090E"
+    - color:
+        name: "cx_epg_now"
+        value: "#003A4254"
+    - color:
+        name: "cx_epg_past"
+        value: "#001C212B"
+    - color:
+        name: "cx_epg_record"
+        value: "#00582D35"
+    - color:
+        name: "cx_epg_zap"
+        value: "#002B4438"
+    # the EPG of a service: the panel behind the list and the selected event. One flat colour for the panel and for the
+    # rows of the list: a row overwrites what is behind it (alpha included), so a different colour would show as a step
+    - color:
+        name: "cx_epg_dim"
+        value: "#2607090E"
+    # behind a question: what was on the screen is hardly visible
+    - color:
+        name: "cx_dim"
+        value: "#1907090E"

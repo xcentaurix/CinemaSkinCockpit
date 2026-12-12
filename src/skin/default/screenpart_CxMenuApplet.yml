@@ -1,0 +1,84 @@
+# What the cinema menus (screenpart_CxMainMenuBody, screenpart_CxSubMenuBody) need besides their widgets. The includer
+# says with iconSize= how large the icons of its entries are.
+#
+# Two things the entries of the menu do not bring along:
+# The icon at that size: the menu hands them in at MenuIconSize (48), which is the size of the list. They are loaded from
+# the same menuicons. A cached SVG is found by its file name and its height (loadSVG, epng.cpp), not by its width: the
+# list loads the same file at 48 with no height, so it is loaded with the height as well to get a picture of its own
+# (scaletoFit keeps the proportions). A PNG is loaded as it is.
+# What is inside a sub menu: the names of its entries, in the order and with the conditions of Screens/Menu.py, as its
+# description. They are the texts of menu.xml, so they are translated already. An entry with a description of its own
+# (a plugin) keeps it.
+# The code runs by exec in a method of the screen: a function or a generator in it would not see its variables.
+- param: {name: "iconSize"}
+- param: {name: "width"}
+- param: {name: "height"}
+- applet:
+    type: "onContentChanged"
+    text: |
+      from Components.config import config
+      from Components.SystemInfo import SystemInfo
+      from Tools.Directories import resolveFilename, SCOPE_CURRENT_SKIN
+      from Tools.LoadPixmap import LoadPixmap
+      from skin import menuicons
+      import Screens.Menu
+      iconSize = $iconSize
+      if not hasattr(self, "cxIcons"):
+          self.cxIcons = {}
+          self.cxInside = {}
+          for node in self.parentmenu:
+              if node.tag != "menu":
+                  continue
+              names = []
+              for child in node:
+                  if child.tag not in ("item", "menu") or not child.get("text"):
+                      continue
+                  if int(child.get("level", 0)) > config.usage.setup_level.index:
+                      continue
+                  requires = child.get("requires")
+                  if requires:
+                      if requires[0] == "!":
+                          if SystemInfo.get(requires[1:], False):
+                              continue
+                      elif not SystemInfo.get(requires, False):
+                          continue
+                  conditional = child.get("conditional")
+                  if conditional:
+                      try:
+                          if not eval(conditional, vars(Screens.Menu)):
+                              continue
+                      except Exception as error:
+                          print("[MaterialSkin] menu: %s: %s" % (conditional, error))
+                          continue
+                  names.append((int(child.get("weight", 50)), len(names), _(child.get("text"))))
+              names.sort()
+              line = ""
+              for weight, position, name in names:
+                  longer = line + "  ·  " + name if line else name
+                  if len(longer) > 80:
+                      line += "  ·  …"
+                      break
+                  line = longer
+              self.cxInside[node.get("key")] = line
+      menuSource = self["menu"]
+      rows = []
+      changed = False
+      for item in menuSource.list:
+          row = tuple(item)
+          if len(row) > 2:
+              key = row[2]
+              icon = self.cxIcons.get(key)
+              if icon is None:
+                  path = menuicons.get(key, menuicons.get("default", ""))
+                  if path:
+                      icon = LoadPixmap(resolveFilename(SCOPE_CURRENT_SKIN, path), cached=True, width=iconSize, height=iconSize, scaletoFit=1)
+                      self.cxIcons[key] = icon
+              full = (row + (None,) * 6)[:max(6, len(row))]
+              description = full[4] or self.cxInside.get(key)
+              picture = full[5] if icon is None else icon
+              if len(row) < 6 or description is not full[4] or picture is not full[5]:
+                  row = full[:4] + (description, picture) + full[6:]
+                  changed = True
+          rows.append(row)
+      if changed:
+          menuSource.updateList(rows)
